@@ -6,6 +6,7 @@ slug: toolbox-gestor-web
 locale: es
 summary: Avance académico de un sistema Java Web para ordenar productos, categorías, proveedores, clientes e inventario básico de una ferretería.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: individual

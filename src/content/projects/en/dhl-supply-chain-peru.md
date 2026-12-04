@@ -6,6 +6,7 @@ slug: dhl-peru-supply-chain-logistics
 locale: en
 summary: An academic case analyzing sourcing, warehousing, distribution, transportation, technology, and continuous improvement in a logistics operation.
 category: operations-logistics
+interestAreas: []
 careerArea: business
 projectType: academic
 collaboration: not-specified

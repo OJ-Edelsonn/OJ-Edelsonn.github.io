@@ -6,6 +6,7 @@ slug: wifi-support-web-prototype
 locale: en
 summary: An academic informational-site prototype for a wireless internet service, covering navigation, availability, features, and contact.
 category: systems-web
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: not-specified

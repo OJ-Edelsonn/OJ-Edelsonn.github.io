@@ -6,6 +6,7 @@ slug: casa-delizia-sitio-web-pasteleria
 locale: es
 summary: Proyecto web grupal con catálogo, líneas de pastelería, contenido institucional y una experiencia responsive construida con tecnologías frontend.
 category: systems-web
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: group

@@ -5,7 +5,8 @@ title: Active Life Club — Database Archive
 slug: active-life-club-database
 locale: en
 summary: An academic record identified by the owner as a database assignment with procedures or reports; its source evidence has not yet been located.
-category: data-bi
+category: databases
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

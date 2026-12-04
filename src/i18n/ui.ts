@@ -14,7 +14,7 @@ export const ui = {
     language: 'Cambiar a inglés',
     theme: 'Cambiar tema de color',
     systemLabel: 'Ingeniería Empresarial y de Sistemas',
-    footerNote: 'Datos · Procesos · Sistemas',
+    footerNote: 'Data & BI · Bases de Datos · Redes y Comunicaciones',
   },
   en: {
     skip: 'Skip to content',
@@ -29,7 +29,7 @@ export const ui = {
     language: 'Switch to Spanish',
     theme: 'Change color theme',
     systemLabel: 'Business and Systems Engineering',
-    footerNote: 'Data · Processes · Systems',
+    footerNote: 'Data & BI · Databases · Networking & Communications',
   },
 } as const satisfies Record<Locale, Record<string, string>>;
 

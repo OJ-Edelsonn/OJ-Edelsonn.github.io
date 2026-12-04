@@ -6,6 +6,7 @@ slug: ferregestor-web
 locale: en
 summary: A final academic sales and inventory project documenting modules, its data model, and a classic Java Web architecture.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: individual

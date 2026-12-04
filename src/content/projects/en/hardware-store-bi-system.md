@@ -6,6 +6,7 @@ slug: hardware-store-bi-system
 locale: en
 summary: A Business Intelligence solution connecting sales, products, and inventory to turn synthetic operational data into commercial decisions.
 category: data-bi
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

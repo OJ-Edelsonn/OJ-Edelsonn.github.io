@@ -6,6 +6,7 @@ slug: peru-foreign-trade-2024-2026
 locale: en
 summary: A data pipeline and executive dashboard for exploring Peru’s exports and imports using official MINCETUR data.
 category: data-bi
+interestAreas: [data-bi, databases]
 careerArea: business
 projectType: personal
 collaboration: individual

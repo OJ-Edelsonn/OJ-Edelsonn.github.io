@@ -6,6 +6,7 @@ slug: casa-delizia-bakery-website
 locale: en
 summary: A group web project featuring a catalog, bakery product lines, institutional content, and a responsive experience built with front-end technologies.
 category: systems-web
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: group

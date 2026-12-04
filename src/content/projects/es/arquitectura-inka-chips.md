@@ -6,6 +6,7 @@ slug: inka-chips-modelo-arquitectura-ti
 locale: es
 summary: Ejercicio académico de arquitectura empresarial que relaciona roles, procesos logísticos y entregables dentro del caso Inka Chips.
 category: architecture-research
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: not-specified

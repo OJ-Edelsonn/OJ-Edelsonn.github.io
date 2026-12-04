@@ -6,6 +6,7 @@ slug: virtual-vs-physical-memory-simulation
 locale: en
 summary: A reproducible Python experiment comparing FIFO and LRU on modern public traces while reporting page faults and relative costs.
 category: architecture-research
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: individual

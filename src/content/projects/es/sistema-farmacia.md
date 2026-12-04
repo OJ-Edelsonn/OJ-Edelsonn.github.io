@@ -6,6 +6,7 @@ slug: sistema-gestion-medicamentos-farmacia
 locale: es
 summary: Aplicación académica para practicar persistencia y operaciones de gestión de medicamentos con Spring Boot, Thymeleaf y MySQL.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

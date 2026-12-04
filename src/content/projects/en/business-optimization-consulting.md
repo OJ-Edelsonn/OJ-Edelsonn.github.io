@@ -6,6 +6,7 @@ slug: business-optimization-consulting-case
 locale: en
 summary: A fictional, reproducible case combining commercial diagnosis, inventory analysis, and impact scenarios to prioritize decisions.
 category: consulting
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

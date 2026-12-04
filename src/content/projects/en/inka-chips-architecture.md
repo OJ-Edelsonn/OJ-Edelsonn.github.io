@@ -6,6 +6,7 @@ slug: inka-chips-it-architecture-model
 locale: en
 summary: An academic enterprise-architecture exercise connecting roles, logistics processes, and deliverables in the Inka Chips case.
 category: architecture-research
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: not-specified

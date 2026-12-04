@@ -6,6 +6,7 @@ slug: ferresystem
 locale: en
 summary: A full-stack web system for digitizing the catalog, quoting, and operational management of a family-owned hardware store.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

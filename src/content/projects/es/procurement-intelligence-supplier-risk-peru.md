@@ -6,6 +6,7 @@ slug: procurement-intelligence-supplier-risk-peru
 locale: es
 summary: Solución Data/BI end-to-end para analizar contratación pública, oportunidades B2G y exposición operativa de proveedores con datos oficiales de OECE/SEACE.
 category: data-bi
+interestAreas: [data-bi, databases]
 careerArea: business
 projectType: personal
 collaboration: individual

@@ -6,6 +6,7 @@ slug: ferresystem
 locale: es
 summary: Sistema web full-stack para digitalizar el catálogo, la cotización y la gestión operativa de una ferretería familiar.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

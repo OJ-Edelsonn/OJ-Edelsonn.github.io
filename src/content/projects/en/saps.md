@@ -6,6 +6,7 @@ slug: saps-project-administration-system
 locale: en
 summary: An academic web application centralizing integrative projects, deliverables, observations, rubrics, grades, and reports.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

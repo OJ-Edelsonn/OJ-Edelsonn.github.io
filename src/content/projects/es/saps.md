@@ -6,6 +6,7 @@ slug: saps-sistema-administrador-proyectos
 locale: es
 summary: Aplicación web académica para centralizar proyectos integradores, entregables, observaciones, rúbricas, calificaciones y reportes.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

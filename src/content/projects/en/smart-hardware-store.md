@@ -6,6 +6,7 @@ slug: smart-hardware-store
 locale: en
 summary: A personal web system combining a catalog, quotation flow, product administration, and basic interaction analysis for a family hardware store.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

@@ -6,6 +6,7 @@ slug: dhl-peru-cadena-suministro-logistica
 locale: es
 summary: Caso académico que analiza abastecimiento, almacenaje, distribución, transporte, tecnología y mejora continua en una operación logística.
 category: operations-logistics
+interestAreas: []
 careerArea: business
 projectType: academic
 collaboration: not-specified

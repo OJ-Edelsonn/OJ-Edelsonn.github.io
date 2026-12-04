@@ -6,6 +6,7 @@ slug: ferregestor-web
 locale: es
 summary: Proyecto final académico de gestión de ventas e inventario que documenta módulos, modelo de datos y una arquitectura Java Web clásica.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: individual

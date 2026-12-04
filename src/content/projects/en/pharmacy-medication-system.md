@@ -6,6 +6,7 @@ slug: pharmacy-medication-management-system
 locale: en
 summary: An academic application practicing medication-management persistence and operations with Spring Boot, Thymeleaf, and MySQL.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

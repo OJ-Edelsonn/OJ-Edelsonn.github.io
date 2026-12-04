@@ -6,6 +6,7 @@ slug: analisis-datos-python
 locale: es
 summary: Flujo reproducible de exploración, cálculo de KPI y visualización para entender ventas sintéticas de una ferretería.
 category: data-bi
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

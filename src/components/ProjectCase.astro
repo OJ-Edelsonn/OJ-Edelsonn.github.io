@@ -4,6 +4,7 @@ import { withBase } from '../i18n/routes';
 import {
   categoryLabel,
   collaborationLabel,
+  interestAreaLabel,
   natureLabel,
   projectHref,
   statusLabel,
@@ -33,6 +34,7 @@ const copy =
         type: 'Tipo',
         collaboration: 'Desarrollo',
         course: 'Curso',
+        interestAreas: 'Áreas de interés',
         data: 'Naturaleza de datos',
         sources: 'Fuentes de datos',
         outcomes: 'Resultados verificables',
@@ -42,6 +44,7 @@ const copy =
         demo: 'Abrir demo pública',
         powerBi: 'Abrir Power BI',
         document: 'Ver documento',
+        packetTracer: 'Descargar Packet Tracer (.pkt)',
         previous: 'Caso anterior',
         next: 'Siguiente caso',
         back: 'Todos los proyectos',
@@ -59,6 +62,7 @@ const copy =
         type: 'Type',
         collaboration: 'Development',
         course: 'Course',
+        interestAreas: 'Areas of interest',
         data: 'Data nature',
         sources: 'Data sources',
         outcomes: 'Verifiable outcomes',
@@ -68,6 +72,7 @@ const copy =
         demo: 'Open public demo',
         powerBi: 'Open Power BI',
         document: 'View document',
+        packetTracer: 'Download Packet Tracer (.pkt)',
         previous: 'Previous case',
         next: 'Next case',
         back: 'All projects',
@@ -138,18 +143,28 @@ const projectsIndex = locale === 'es' ? '/es/proyectos/' : '/en/projects/';
             )
           }
           {
-            project.data.documentUrl && (
-              <a
-                class="button button--secondary"
-                href={withBase(project.data.documentUrl)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {copy.document}
-                <span class="sr-only"> {copy.newTab}</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-            )
+            project.data.documentUrl &&
+              (project.data.documentUrl.endsWith('.pkt') ? (
+                <a
+                  class="button button--primary"
+                  href={withBase(project.data.documentUrl)}
+                  download
+                >
+                  {copy.packetTracer}
+                  <span aria-hidden="true">↓</span>
+                </a>
+              ) : (
+                <a
+                  class="button button--secondary"
+                  href={withBase(project.data.documentUrl)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {copy.document}
+                  <span class="sr-only"> {copy.newTab}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))
           }
         </div>
       </div>
@@ -211,6 +226,20 @@ const projectsIndex = locale === 'es' ? '/es/proyectos/' : '/en/projects/';
               <>
                 <dt>{copy.course}</dt>
                 <dd>{project.data.course}</dd>
+              </>
+            </div>
+          )
+        }
+        {
+          project.data.interestAreas.length > 0 && (
+            <div>
+              <>
+                <dt>{copy.interestAreas}</dt>
+                <dd>
+                  {project.data.interestAreas
+                    .map((item) => interestAreaLabel(item, locale))
+                    .join(' · ')}
+                </dd>
               </>
             </div>
           )
@@ -461,10 +490,11 @@ const projectsIndex = locale === 'es' ? '/es/proyectos/' : '/en/projects/';
     align-items: end;
   }
   h1 {
-    max-width: 13ch;
+    max-width: 15ch;
     margin: 1rem 0 0;
-    font-size: clamp(3rem, 7.8vw, 7.3rem);
+    font-size: clamp(2.5rem, 6vw, 5.8rem);
     font-weight: 650;
+    overflow-wrap: anywhere;
   }
   .case-hero__summary > p {
     max-width: 39rem;
@@ -652,9 +682,13 @@ const projectsIndex = locale === 'es' ? '/es/proyectos/' : '/en/projects/';
     min-width: 0;
     margin: 0;
   }
+  figure .case-image-button {
+    height: auto;
+  }
   figure img {
     display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 16 / 9;
     object-fit: contain;
     border: 1px solid var(--color-line);

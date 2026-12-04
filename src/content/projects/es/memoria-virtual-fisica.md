@@ -6,6 +6,7 @@ slug: simulacion-memoria-virtual-fisica
 locale: es
 summary: Experimento reproducible en Python que compara FIFO y LRU sobre trazas públicas modernas y reporta fallos de página y costos relativos.
 category: architecture-research
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: individual

@@ -6,6 +6,7 @@ slug: wifi-soporte-prototipo-web
 locale: es
 summary: Prototipo académico de un sitio informativo para un servicio de internet inalámbrico, con navegación, cobertura, características y contacto.
 category: systems-web
+interestAreas: []
 careerArea: systems
 projectType: academic
 collaboration: not-specified

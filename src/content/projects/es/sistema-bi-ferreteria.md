@@ -6,6 +6,7 @@ slug: sistema-bi-ferreteria
 locale: es
 summary: Solución de Business Intelligence que conecta ventas, productos e inventario para convertir datos operativos sintéticos en decisiones comerciales.
 category: data-bi
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

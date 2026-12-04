@@ -5,7 +5,8 @@ title: Club Vida Activa — Archivo de base de datos
 slug: club-vida-activa-base-datos
 locale: es
 summary: Registro académico identificado por el titular como un trabajo de base de datos con procedimientos o reportes; la evidencia fuente aún no fue localizada.
-category: data-bi
+category: databases
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

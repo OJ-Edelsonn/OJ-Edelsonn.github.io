@@ -6,6 +6,7 @@ slug: toolbox-web-manager
 locale: en
 summary: An academic Java Web work in progress organizing products, categories, suppliers, customers, and basic inventory for a hardware store.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: individual

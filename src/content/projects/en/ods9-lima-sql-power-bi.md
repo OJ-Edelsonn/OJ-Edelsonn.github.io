@@ -6,6 +6,7 @@ slug: sdg9-lima-sql-server-power-bi
 locale: en
 summary: An academic database and visualization project organizing information on infrastructure, innovation, and public projects in Lima.
 category: data-bi
+interestAreas: [data-bi, databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

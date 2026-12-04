@@ -6,6 +6,7 @@ slug: sistema-web-despacho
 locale: es
 summary: Aplicación MVC académica para administrar cargas, despachos, conductores, tractos y remolques dentro de una operación de transporte.
 category: operations-logistics
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

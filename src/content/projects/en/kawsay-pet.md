@@ -6,6 +6,7 @@ slug: kawsay-pet-competitive-analysis
 locale: en
 summary: A group capstone structuring a functional pet-nutrition proposal and evaluating its environment, competitors, and strategic options.
 category: business-strategy
+interestAreas: []
 careerArea: business
 projectType: academic
 collaboration: group

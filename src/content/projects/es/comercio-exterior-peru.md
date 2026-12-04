@@ -6,6 +6,7 @@ slug: comercio-exterior-peru-2024-2026
 locale: es
 summary: Pipeline de datos y tablero ejecutivo para explorar exportaciones e importaciones peruanas con fuente oficial de MINCETUR.
 category: data-bi
+interestAreas: [data-bi, databases]
 careerArea: business
 projectType: personal
 collaboration: individual

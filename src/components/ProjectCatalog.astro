@@ -1,6 +1,12 @@
 ---
 import type { Locale } from '../config/site';
-import { categoryLabel, type CareerArea, type ProjectEntry } from '../data/projects';
+import {
+  categoryLabel,
+  getInterestAreas,
+  type CareerArea,
+  type InterestArea,
+  type ProjectEntry,
+} from '../data/projects';
 import ProjectCard from './ProjectCard.astro';
 
 interface Props {
@@ -9,7 +15,11 @@ interface Props {
 }
 
 const { locale, projects } = Astro.props;
-const categories = [...new Set(projects.map((project) => project.data.category))];
+const interestAreas = getInterestAreas(locale);
+const interestAreaIds = new Set<string>(interestAreas.map((area) => area.id));
+const extraCategories = [...new Set(projects.map((project) => project.data.category))].filter(
+  (category) => !interestAreaIds.has(category),
+);
 const personalProjects = projects.filter((project) => project.data.projectType === 'personal');
 const academicProjects = projects.filter((project) => project.data.projectType === 'academic');
 const primaryPersonalProject = personalProjects[0];
@@ -24,24 +34,37 @@ const personalColumns = [
 const areaOrder: CareerArea[] = ['business', 'systems'];
 const academicFallback = locale === 'es' ? 'Archivo académico' : 'Academic archive';
 
+const interestAreaCounts = (areaId: InterestArea) => {
+  const matched = projects.filter((project) => project.data.interestAreas.includes(areaId));
+  return {
+    total: matched.length,
+    personal: matched.filter((project) => project.data.projectType === 'personal').length,
+    academic: matched.filter((project) => project.data.projectType === 'academic').length,
+  };
+};
+
 const copy =
   locale === 'es'
     ? {
-        eyebrow: 'Archivo profesional / 02 categorías',
+        eyebrow: 'Archivo profesional / 03 áreas · 02 categorías',
         title: 'Proyectos personales y académicos.',
         description:
-          'Primero se presentan las iniciativas personales publicadas en GitHub. Luego, el archivo académico se organiza por las áreas Empresarial y de Sistemas, conservando cada curso.',
+          'Explora el portafolio por las tres áreas principales de interés (Data & BI, Bases de Datos y Redes y Comunicaciones) o recorre el archivo completo dividido en proyectos personales y académicos.',
         all: 'Todos',
-        filterLabel: 'Filtrar proyectos por especialidad',
+        filterLabel: 'Filtrar proyectos por área de interés o especialidad',
+        interestHeading: 'Áreas de interés',
+        interestEyebrow: '00 / Exploración por área',
+        interestHint:
+          'Selecciona un área para filtrar tanto los proyectos personales como los académicos relacionados. Los casos transversales aparecen en cada área aplicable.',
         count: `${projects.length} casos disponibles`,
         personal: 'Proyectos personales',
-        personalText:
-          'Ocho iniciativas desarrolladas de forma independiente y publicadas como portafolio profesional.',
+        personalText: `${personalProjects.length} iniciativas desarrolladas de forma independiente fuera de la universidad y publicadas como portafolio profesional.`,
         academic: 'Proyectos académicos',
-        academicText:
-          'Doce trabajos seleccionados de la carrera, divididos por área profesional y agrupados por curso.',
+        academicText: `${academicProjects.length} trabajos seleccionados de la carrera universitaria, divididos por área profesional y agrupados por curso.`,
         caseSingular: 'caso',
         casePlural: 'casos',
+        personalShort: 'pers.',
+        academicShort: 'acad.',
         areas: {
           business: {
             name: 'Área Empresarial',
@@ -51,26 +74,30 @@ const copy =
           systems: {
             name: 'Área de Sistemas',
             description:
-              'Cursos y proyectos académicos de programación, bases de datos, desarrollo web, arquitectura e investigación informática.',
+              'Cursos y proyectos académicos de bases de datos, redes y comunicaciones, programación, desarrollo web, arquitectura e investigación informática.',
           },
         },
       }
     : {
-        eyebrow: 'Professional archive / 02 categories',
+        eyebrow: 'Professional archive / 03 areas · 02 categories',
         title: 'Personal and academic projects.',
         description:
-          'Personal initiatives published on GitHub come first. The academic archive then divides work into Business and Systems areas while preserving each course.',
+          'Explore the portfolio through my three main areas of interest (Data & BI, Databases, and Networking & Communications) or browse the full personal and academic archive.',
         all: 'All',
-        filterLabel: 'Filter projects by specialty',
+        filterLabel: 'Filter projects by area of interest or specialty',
+        interestHeading: 'Areas of interest',
+        interestEyebrow: '00 / Explore by area',
+        interestHint:
+          'Select an area to filter both personal and academic projects together. Cross-disciplinary cases appear in every relevant area.',
         count: `${projects.length} cases available`,
         personal: 'Personal projects',
-        personalText:
-          'Eight independently developed initiatives published as a professional portfolio.',
+        personalText: `${personalProjects.length} initiatives developed independently outside university coursework and published as a professional portfolio.`,
         academic: 'Academic projects',
-        academicText:
-          'Twelve selected degree projects divided by professional area and grouped by course.',
+        academicText: `${academicProjects.length} selected university projects divided by career area and grouped by course.`,
         caseSingular: 'case',
         casePlural: 'cases',
+        personalShort: 'pers.',
+        academicShort: 'acad.',
         areas: {
           business: {
             name: 'Business Area',
@@ -80,7 +107,7 @@ const copy =
           systems: {
             name: 'Systems Area',
             description:
-              'Academic courses and projects in programming, databases, web development, architecture, and computing research.',
+              'Academic courses and projects in databases, networking and communications, programming, web development, architecture, and computing research.',
           },
         },
       };
@@ -123,11 +150,64 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
 
 <section class="catalog" data-project-catalog>
   <div class="container">
+    <section class="catalog__interests" aria-labelledby="catalog-interests-heading">
+      <div class="catalog__interests-header">
+        <div>
+          <p class="eyebrow">{copy.interestEyebrow}</p>
+          <h2 id="catalog-interests-heading">{copy.interestHeading}</h2>
+        </div>
+        <p>{copy.interestHint}</p>
+      </div>
+      <div class="catalog__interest-grid" role="group" aria-label={copy.interestHeading}>
+        {
+          interestAreas.map((area) => {
+            const counts = interestAreaCounts(area.id);
+            return (
+              <button
+                type="button"
+                class="interest-tile"
+                data-filter-kind="area"
+                data-filter={area.id}
+                data-interest-tile={area.id}
+                aria-pressed="false"
+              >
+                <span class="interest-tile__top">
+                  <span>{area.code}</span>
+                  <span>
+                    {counts.total} {caseLabel(counts.total)}
+                  </span>
+                </span>
+                <strong class="interest-tile__title">{area.title}</strong>
+                <span class="interest-tile__desc">{area.description}</span>
+                <span class="interest-tile__meta">
+                  {counts.personal} {copy.personalShort} · {counts.academic} {copy.academicShort}
+                </span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </section>
+
     <div class="catalog__filters" role="group" aria-label={copy.filterLabel}>
-      <button type="button" data-filter="all" aria-pressed="true">{copy.all}</button>
+      <button type="button" data-filter-kind="all" data-filter="all" aria-pressed="true">
+        {copy.all}
+      </button>
       {
-        categories.map((category) => (
-          <button type="button" data-filter={category} aria-pressed="false">
+        interestAreas.map((area) => (
+          <button type="button" data-filter-kind="area" data-filter={area.id} aria-pressed="false">
+            {area.title}
+          </button>
+        ))
+      }
+      {
+        extraCategories.map((category) => (
+          <button
+            type="button"
+            data-filter-kind="category"
+            data-filter={category}
+            aria-pressed="false"
+          >
             {categoryLabel(category, locale)}
           </button>
         ))
@@ -243,6 +323,7 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   document.querySelectorAll<HTMLElement>('[data-project-catalog]').forEach((catalog) => {
     const buttons = [...catalog.querySelectorAll<HTMLButtonElement>('[data-filter]')];
     const cards = [...catalog.querySelectorAll<HTMLElement>('[data-project-card]')];
+
     const updateGroups = () => {
       catalog
         .querySelectorAll<HTMLElement>(
@@ -255,25 +336,73 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
         });
     };
 
+    const applyFilter = (kind: string, value: string, updateUrl: boolean) => {
+      buttons.forEach((item) => {
+        const isActive = item.dataset.filterKind === kind && item.dataset.filter === value;
+        item.setAttribute('aria-pressed', String(isActive));
+      });
+
+      cards.forEach((card) => {
+        let matches = true;
+        if (kind === 'area') {
+          const areas = (card.dataset.interestAreas ?? '')
+            .split(',')
+            .map((entry) => entry.trim())
+            .filter(Boolean);
+          matches = areas.includes(value);
+        } else if (kind === 'category') {
+          matches = card.dataset.category === value;
+        }
+        const hidden = !matches;
+        card.hidden = hidden;
+        const personalItem = card.closest<HTMLElement>('[data-personal-grid-item]');
+        if (personalItem) personalItem.hidden = hidden;
+      });
+
+      updateGroups();
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (kind === 'area') {
+          url.searchParams.set('area', value);
+        } else {
+          url.searchParams.delete('area');
+        }
+        window.history.replaceState({}, '', url);
+      }
+    };
+
     buttons.forEach((button) => {
       button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
-        buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-        cards.forEach((card) => {
-          const hidden = filter !== 'all' && card.dataset.category !== filter;
-          card.hidden = hidden;
-          const personalItem = card.closest<HTMLElement>('[data-personal-grid-item]');
-          if (personalItem) personalItem.hidden = hidden;
-        });
-        updateGroups();
+        const kind = button.dataset.filterKind ?? 'all';
+        const value = button.dataset.filter ?? 'all';
+        const alreadyActive =
+          button.getAttribute('aria-pressed') === 'true' &&
+          button.hasAttribute('data-interest-tile');
+
+        if (alreadyActive) {
+          applyFilter('all', 'all', true);
+        } else {
+          applyFilter(kind, value, true);
+        }
       });
     });
+
+    const initialArea = new URLSearchParams(window.location.search).get('area');
+    if (
+      initialArea &&
+      buttons.some(
+        (button) => button.dataset.filterKind === 'area' && button.dataset.filter === initialArea,
+      )
+    ) {
+      applyFilter('area', initialArea, false);
+    }
   });
 </script>
 
 <style>
   .catalog-hero {
-    padding-block: clamp(5rem, 10vw, 9rem) clamp(3rem, 7vw, 6rem);
+    padding-block: clamp(5rem, 10vw, 8.5rem) clamp(2.5rem, 5vw, 4.5rem);
   }
   .catalog-hero__grid {
     display: grid;
@@ -283,7 +412,7 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   h1 {
     max-width: 13ch;
     margin: 1rem 0 0;
-    font-size: clamp(3rem, 8vw, 7.5rem);
+    font-size: clamp(3rem, 8vw, 7.2rem);
     font-weight: 650;
   }
   .catalog-hero__context,
@@ -294,7 +423,8 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   }
   .catalog-hero__context p,
   .catalog__section-context p,
-  .catalog__area-context p {
+  .catalog__area-context p,
+  .catalog__interests-header > p {
     max-width: 40rem;
     margin: 0;
     color: var(--color-text-muted);
@@ -312,6 +442,89 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   .catalog {
     padding-block: 0 clamp(5rem, 10vw, 9rem);
   }
+  .catalog__interests {
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-line);
+  }
+  .catalog__interests-header {
+    display: grid;
+    gap: var(--space-4);
+    align-items: end;
+    margin-bottom: var(--space-6);
+  }
+  .catalog__interests-header h2 {
+    margin: 0.5rem 0 0;
+    font-size: clamp(1.9rem, 4vw, 3.1rem);
+  }
+  .catalog__interest-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .interest-tile {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: clamp(1.4rem, 2.6vw, 1.85rem);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: linear-gradient(145deg, var(--color-glow), transparent 40%), var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    transition:
+      border-color var(--transition-fast),
+      background var(--transition-fast),
+      transform var(--transition-base),
+      box-shadow var(--transition-base);
+  }
+  .interest-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+    box-shadow: 0 16px 45px var(--color-glow);
+  }
+  .interest-tile[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: linear-gradient(145deg, var(--color-glow), transparent 65%), var(--color-surface);
+    box-shadow:
+      0 0 0 1px var(--color-accent),
+      0 16px 45px var(--color-glow);
+  }
+  .interest-tile__top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    color: var(--color-accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .interest-tile__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+    font-weight: 640;
+    line-height: 1.2;
+  }
+  .interest-tile__desc {
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .interest-tile__meta {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
   .catalog__filters {
     position: sticky;
     z-index: 5;
@@ -319,13 +532,13 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
-    margin-bottom: clamp(4rem, 8vw, 7rem);
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
     padding-block: var(--space-4);
     border-block: 1px solid var(--color-line);
     background: color-mix(in srgb, var(--color-background) 92%, transparent);
     backdrop-filter: blur(16px);
   }
-  button {
+  .catalog__filters button {
     min-height: 2.65rem;
     padding: 0.55rem 0.8rem;
     border: 1px solid var(--color-line);
@@ -343,14 +556,14 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
       border-color var(--transition-fast),
       color var(--transition-fast);
   }
-  button:hover,
-  button[aria-pressed='true'] {
+  .catalog__filters button:hover,
+  .catalog__filters button[aria-pressed='true'] {
     border-color: var(--color-accent);
     background: var(--color-glow);
     color: var(--color-text);
   }
   .catalog__section + .catalog__section {
-    margin-top: clamp(8rem, 16vw, 14rem);
+    margin-top: clamp(7rem, 14vw, 12rem);
   }
   .catalog__section[hidden],
   .catalog__academic-area[hidden],
@@ -361,7 +574,7 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
     display: grid;
     gap: var(--space-6);
     align-items: end;
-    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
     padding-bottom: var(--space-6);
     border-bottom: 1px solid var(--color-line-strong);
   }
@@ -372,14 +585,14 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   }
   .catalog__academic-areas {
     display: grid;
-    gap: clamp(7rem, 14vw, 12rem);
+    gap: clamp(6rem, 12vw, 10rem);
   }
   .catalog__area-header {
     display: grid;
     gap: var(--space-6);
     align-items: end;
-    margin-bottom: clamp(3.5rem, 7vw, 6rem);
-    padding: clamp(2rem, 5vw, 4rem);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+    padding: clamp(2rem, 5vw, 3.5rem);
     border: 1px solid var(--color-line-strong);
     border-radius: var(--radius-lg);
     background: linear-gradient(135deg, var(--color-glow), transparent 56%), var(--color-surface);
@@ -391,7 +604,7 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   }
   .catalog__courses {
     display: grid;
-    gap: clamp(4rem, 8vw, 7rem);
+    gap: clamp(3.5rem, 7vw, 6rem);
   }
   .catalog__personal-featured {
     margin-bottom: var(--space-6);
@@ -429,9 +642,13 @@ const projectIndex = (project: ProjectEntry) => projects.indexOf(project);
   }
   @media (min-width: 52rem) {
     .catalog-hero__grid,
+    .catalog__interests-header,
     .catalog__section-header,
     .catalog__area-header {
       grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+    }
+    .catalog__interest-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
     .catalog__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));

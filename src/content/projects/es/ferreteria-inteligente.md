@@ -6,6 +6,7 @@ slug: ferreteria-inteligente
 locale: es
 summary: Sistema web personal que combina catálogo, cotizador, administración de productos y lectura básica de interacciones para una ferretería familiar.
 category: systems-web
+interestAreas: [databases]
 careerArea: systems
 projectType: personal
 collaboration: individual

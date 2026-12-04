@@ -1,82 +1,135 @@
 ---
 import type { Locale } from '../config/site';
+import {
+  getInterestAreas,
+  projectHref,
+  typeLabel,
+  type InterestArea,
+  type ProjectEntry,
+} from '../data/projects';
+import { getRoute, withBase } from '../i18n/routes';
 import SectionHeader from './SectionHeader.astro';
 
 interface Props {
   locale: Locale;
+  projects: ProjectEntry[];
 }
-const { locale } = Astro.props;
+
+const { locale, projects } = Astro.props;
+const areas = getInterestAreas(locale);
+const projectsRoute = withBase(getRoute('projects', locale));
+
+const sortForArea = (areaId: InterestArea, items: ProjectEntry[]) => {
+  return [...items].sort((a, b) => {
+    const aDirect = a.data.category === areaId ? 0 : 1;
+    const bDirect = b.data.category === areaId ? 0 : 1;
+    if (aDirect !== bDirect) return aDirect - bDirect;
+    return a.data.priority - b.data.priority;
+  });
+};
+
+const areaSections = areas.map((area) => {
+  const matched = sortForArea(
+    area.id,
+    projects.filter((project) => project.data.interestAreas.includes(area.id)),
+  );
+  return {
+    ...area,
+    projects: matched,
+    preview: matched.slice(0, 4),
+    remainingCount: Math.max(0, matched.length - 4),
+  };
+});
+
 const copy =
   locale === 'es'
     ? {
-        eyebrow: 'Perfil / intersección',
-        title: 'Pensamiento empresarial con criterio técnico.',
+        eyebrow: 'Áreas de interés / 03 líneas',
+        title: 'Tres frentes técnicos con visión empresarial.',
         description:
-          'Mi trabajo combina lectura del negocio, disciplina analítica y capacidad de implementación.',
-        areas: [
-          {
-            code: 'DAT.01',
-            title: 'Datos & BI',
-            text: 'Limpieza, modelado, KPI, visualización y comunicación ejecutiva.',
-          },
-          {
-            code: 'PRC.02',
-            title: 'Procesos & consultoría',
-            text: 'Diagnóstico, priorización, escenarios y propuestas accionables.',
-          },
-          {
-            code: 'SYS.03',
-            title: 'Sistemas',
-            text: 'Aplicaciones que conectan flujos operativos, información y usuarios.',
-          },
-        ],
+          'A lo largo de siete ciclos en Ingeniería Empresarial y de Sistemas, mi trabajo se concentra en analítica y BI, arquitectura de bases de datos y redes corporativas.',
+        link: `Ver archivo completo (${projects.length} casos)`,
+        caseSingular: 'caso',
+        casePlural: 'casos',
+        projectsLabel: 'Proyectos en esta área',
+        moreSingular: 'caso adicional en el catálogo',
+        morePlural: 'casos adicionales en el catálogo',
       }
     : {
-        eyebrow: 'Profile / intersection',
-        title: 'Business thinking with technical judgment.',
+        eyebrow: 'Areas of interest / 03 tracks',
+        title: 'Three technical fronts with business judgment.',
         description:
-          'My work combines business understanding, analytical discipline, and implementation skills.',
-        areas: [
-          {
-            code: 'DAT.01',
-            title: 'Data & BI',
-            text: 'Cleaning, modeling, KPIs, visualization, and executive communication.',
-          },
-          {
-            code: 'PRC.02',
-            title: 'Processes & consulting',
-            text: 'Diagnosis, prioritization, scenarios, and actionable proposals.',
-          },
-          {
-            code: 'SYS.03',
-            title: 'Systems',
-            text: 'Applications connecting operational workflows, information, and users.',
-          },
-        ],
+          'Across seven semesters in Business and Systems Engineering, my work centers on analytics & BI, database architecture, and corporate networking.',
+        link: `View full archive (${projects.length} cases)`,
+        caseSingular: 'case',
+        casePlural: 'cases',
+        projectsLabel: 'Projects in this area',
+        moreSingular: 'additional case in the catalog',
+        morePlural: 'additional cases in the catalog',
       };
+
+const countLabel = (count: number) => (count === 1 ? copy.caseSingular : copy.casePlural);
 ---
 
-<section class="focus-matrix">
+<section class="focus-matrix" id="areas-de-interes">
   <div class="container">
-    <SectionHeader eyebrow={copy.eyebrow} title={copy.title} description={copy.description} />
+    <SectionHeader
+      eyebrow={copy.eyebrow}
+      title={copy.title}
+      description={copy.description}
+      linkHref={projectsRoute}
+      linkLabel={copy.link}
+    />
     <div class="focus-matrix__grid">
       {
-        copy.areas.map((area, index) => (
-          <article>
-            <div class="focus-matrix__topline">
-              <>
-                <span>{area.code}</span>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-              </>
+        areaSections.map((area, index) => (
+          <article class="area-card" id={`area-${area.id}`} data-interest-area={area.id}>
+            <div class="area-card__header">
+              <div class="area-card__topline">
+                <span>
+                  {area.code} / {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="area-card__count">
+                  {area.projects.length} {countLabel(area.projects.length)}
+                </span>
+              </div>
+              <h3>{area.title}</h3>
+              <p class="area-card__description">{area.description}</p>
+              <ul class="area-card__stack" aria-label={area.title}>
+                {area.stack.map((tech) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
             </div>
-            <div class="focus-matrix__glyph" aria-hidden="true">
-              <>
-                <span />
-                <span />
-              </>
+
+            <div class="area-card__cases">
+              <p class="area-card__cases-label">{copy.projectsLabel}</p>
+              <ul>
+                {area.preview.map((project) => (
+                  <li>
+                    <a href={withBase(projectHref(project))}>
+                      <span class="area-card__case-title">{project.data.title}</span>
+                      <span class="area-card__case-kind">
+                        {typeLabel(project.data.projectType, locale)}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {area.remainingCount > 0 && (
+                <p class="area-card__more">
+                  +{area.remainingCount}{' '}
+                  {area.remainingCount === 1 ? copy.moreSingular : copy.morePlural}
+                </p>
+              )}
             </div>
-            <h3>{area.title}</h3>
-            <p>{area.text}</p>
+
+            <div class="area-card__footer">
+              <a class="area-card__cta" href={`${projectsRoute}?area=${area.id}`}>
+                {area.actionLabel}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
           </article>
         ))
       }
@@ -86,82 +139,180 @@ const copy =
 
 <style>
   .focus-matrix {
-    padding-block: clamp(5rem, 10vw, 9rem);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
     border-top: 1px solid var(--color-line);
   }
 
   .focus-matrix__grid {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
   }
 
-  article {
-    min-height: 24rem;
+  .area-card {
     display: flex;
     flex-direction: column;
-    padding: clamp(1.4rem, 3vw, 2rem);
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: clamp(1.35rem, 2.8vw, 1.9rem);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
-    background: linear-gradient(145deg, var(--color-glow), transparent 35%), var(--color-surface);
+    background: linear-gradient(145deg, var(--color-glow), transparent 36%), var(--color-surface);
+    scroll-margin-top: calc(var(--header-height) + var(--space-6));
+    transition:
+      border-color var(--transition-fast),
+      transform var(--transition-base),
+      box-shadow var(--transition-base);
   }
 
-  .focus-matrix__topline {
+  .area-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-line-strong);
+    box-shadow: 0 20px 60px var(--color-glow);
+  }
+
+  .area-card__topline {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
     color: var(--color-accent-strong);
     font-family: var(--font-mono);
     font-size: 0.62rem;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .focus-matrix__glyph {
-    position: relative;
-    width: 8rem;
-    margin-block: auto;
-    aspect-ratio: 1;
+  .area-card__count {
+    padding: 0.22rem 0.5rem;
     border: 1px solid var(--color-line-strong);
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 50%, var(--color-glow), transparent 62%);
+    border-radius: var(--radius-sm);
+    background: var(--color-glow);
+    color: var(--color-text);
   }
 
-  .focus-matrix__glyph::before,
-  .focus-matrix__glyph::after,
-  .focus-matrix__glyph span {
-    content: '';
-    position: absolute;
-    inset: 20%;
-    border: 1px solid var(--color-line);
-    transform: rotate(45deg);
-  }
-
-  .focus-matrix__glyph::after {
-    inset: 38%;
-    border-color: var(--color-accent);
-  }
-  .focus-matrix__glyph span:first-child {
-    inset: 10% 48%;
-    transform: none;
-    background: var(--color-line);
-  }
-  .focus-matrix__glyph span:last-child {
-    inset: 48% 10%;
-    transform: none;
-    background: var(--color-line);
-  }
-
-  h3 {
+  .area-card h3 {
     margin: 0 0 var(--space-3);
-    font-size: clamp(1.7rem, 3vw, 2.45rem);
+    font-size: clamp(1.55rem, 2.6vw, 2.15rem);
   }
 
-  p {
+  .area-card__description {
     margin: 0;
     color: var(--color-text-muted);
+    font-size: 0.94rem;
+    line-height: 1.6;
   }
 
-  @media (min-width: 56rem) {
+  .area-card__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .area-card__stack li {
+    padding: 0.22rem 0.48rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+  }
+
+  .area-card__cases {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .area-card__cases-label {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .area-card__cases ul {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .area-card__cases li a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--color-surface-elevated) 72%, transparent);
+    text-decoration: none;
+    transition:
+      border-color var(--transition-fast),
+      background var(--transition-fast);
+  }
+
+  .area-card__cases li a:hover {
+    border-color: var(--color-accent);
+    background: var(--color-glow);
+  }
+
+  .area-card__case-title {
+    color: var(--color-text);
+    font-size: 0.84rem;
+    font-weight: 550;
+    line-height: 1.35;
+  }
+
+  .area-card__case-kind {
+    flex: 0 0 auto;
+    color: var(--color-accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .area-card__more {
+    margin: var(--space-3) 0 0;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+
+  .area-card__footer {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .area-card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-accent-strong);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .area-card__cta:hover {
+    color: var(--color-text);
+  }
+
+  @media (min-width: 62rem) {
     .focus-matrix__grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
     }
   }
 </style>

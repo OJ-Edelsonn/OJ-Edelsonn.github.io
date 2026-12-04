@@ -8,7 +8,6 @@ export function getNavigation(locale: Locale) {
     { key: 'projects', label: t.projects },
     { key: 'credentials', label: t.credentials },
     { key: 'about', label: t.about },
-    { key: 'insights', label: t.insights },
     { key: 'resume', label: t.resume },
     { key: 'contact', label: t.contact },
   ];

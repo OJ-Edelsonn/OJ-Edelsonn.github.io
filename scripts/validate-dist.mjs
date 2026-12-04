@@ -127,10 +127,13 @@ for (const locale of ['es', 'en']) {
     'utf8',
   );
 
-  assert(matches(home, /data-project-card/g) === 7, `Expected 7 featured cards on ${locale} home`);
   assert(
-    matches(home, /project-card--emphasis/g) === 1,
-    `Expected one emphasized card on ${locale} home`,
+    matches(home, /data-interest-area=/g) === 3,
+    `Expected 3 interest area sections on ${locale} home`,
+  );
+  assert(
+    matches(catalog, /data-interest-tile=/g) === 3,
+    `Expected 3 interest area tiles in ${locale} catalog`,
   );
   assert(
     matches(catalog, /<section[^>]+data-area-group/g) === 2,
@@ -145,16 +148,16 @@ for (const locale of ['es', 'en']) {
     `Expected 8 personal cards in ${locale} catalog`,
   );
   assert(
-    matches(catalog, /data-project-card[^>]+data-project-kind="academic"/g) === 12,
-    `Expected 12 academic cards in ${locale} catalog`,
+    matches(catalog, /data-project-card[^>]+data-project-kind="academic"/g) === 14,
+    `Expected 14 academic cards in ${locale} catalog`,
   );
   assert(
     matches(catalog, /data-project-card[^>]+data-career-area="business"/g) === 2,
     `Expected 2 academic Business-area cards in ${locale} catalog`,
   );
   assert(
-    matches(catalog, /data-project-card[^>]+data-career-area="systems"/g) === 10,
-    `Expected 10 academic Systems-area cards in ${locale} catalog`,
+    matches(catalog, /data-project-card[^>]+data-career-area="systems"/g) === 12,
+    `Expected 12 academic Systems-area cards in ${locale} catalog`,
   );
   assert(
     catalog.indexOf('data-project-type="personal"') <

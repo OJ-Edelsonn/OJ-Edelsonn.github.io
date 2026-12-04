@@ -6,6 +6,7 @@ slug: consultoria-optimizacion-negocio
 locale: es
 summary: Caso ficticio y reproducible que integra diagnóstico comercial, inventario y escenarios de impacto para priorizar decisiones.
 category: consulting
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

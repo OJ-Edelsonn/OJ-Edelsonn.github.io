@@ -6,6 +6,7 @@ slug: kawsay-pet-analisis-competitivo
 locale: es
 summary: Trabajo integrador grupal que estructura una propuesta de nutrición funcional para mascotas y evalúa su entorno, competidores y opciones estratégicas.
 category: business-strategy
+interestAreas: []
 careerArea: business
 projectType: academic
 collaboration: group

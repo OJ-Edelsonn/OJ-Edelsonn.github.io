@@ -19,6 +19,7 @@ const projects = defineCollection({
     locale,
     summary: z.string().min(1),
     category: z.string().min(1),
+    interestAreas: z.array(z.enum(['data-bi', 'databases', 'networking'])).default([]),
     careerArea: z.enum(['business', 'systems']),
     projectType: z.enum(['personal', 'academic']),
     collaboration: z.enum(['individual', 'group', 'not-specified']),

@@ -6,6 +6,7 @@ slug: python-data-analysis
 locale: en
 summary: A reproducible workflow for exploration, KPI calculation, and visualization using synthetic hardware-store sales data.
 category: data-bi
+interestAreas: [data-bi]
 careerArea: business
 projectType: personal
 collaboration: individual

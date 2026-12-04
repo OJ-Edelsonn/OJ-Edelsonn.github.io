@@ -50,6 +50,7 @@ async function entriesFor(relativeDirectory) {
 const projects = await entriesFor('src/content/projects');
 const projectPairs = new Map();
 const projectPairAreas = new Map();
+const projectPairInterests = new Map();
 const projectSlugs = new Set();
 const featuredByLocale = { es: 0, en: 0 };
 const personalByLocale = { es: 0, en: 0 };
@@ -57,6 +58,7 @@ const academicAreasByLocale = {
   es: { business: 0, systems: 0 },
   en: { business: 0, systems: 0 },
 };
+const validInterestAreas = new Set(['data-bi', 'databases', 'networking']);
 
 for (const entry of projects) {
   const locale = field(entry.frontmatter, 'locale', entry.file);
@@ -66,6 +68,12 @@ for (const entry of projects) {
   const featured = field(entry.frontmatter, 'featured', entry.file);
   const projectType = field(entry.frontmatter, 'projectType', entry.file);
   const careerArea = field(entry.frontmatter, 'careerArea', entry.file);
+  const interestAreasRaw = field(entry.frontmatter, 'interestAreas', entry.file);
+  const interestAreas = interestAreasRaw
+    .replace(/^\[|\]$/g, '')
+    .split(',')
+    .map((item) => item.trim().replace(/^['"]|['"]$/g, ''))
+    .filter(Boolean);
   const directoryLocale = path.basename(path.dirname(entry.file));
 
   assert(locale === 'es' || locale === 'en', `Unsupported locale in ${entry.file}`);
@@ -75,6 +83,9 @@ for (const entry of projects) {
     careerArea === 'business' || careerArea === 'systems',
     `Unsupported career area in ${entry.file}`,
   );
+  for (const area of interestAreas) {
+    assert(validInterestAreas.has(area), `Unsupported interest area "${area}" in ${entry.file}`);
+  }
   assert(!projectSlugs.has(`${locale}:${slug}`), `Duplicate project slug ${locale}:${slug}`);
   projectSlugs.add(`${locale}:${slug}`);
 
@@ -90,6 +101,9 @@ for (const entry of projects) {
   const areas = projectPairAreas.get(translationKey) ?? new Set();
   areas.add(careerArea);
   projectPairAreas.set(translationKey, areas);
+  const interests = projectPairInterests.get(translationKey) ?? new Set();
+  interests.add(interestAreas.join(','));
+  projectPairInterests.set(translationKey, interests);
 }
 
 for (const [translationKey, locales] of projectPairs) {
@@ -101,9 +115,13 @@ for (const [translationKey, locales] of projectPairs) {
     projectPairAreas.get(translationKey)?.size === 1,
     `Career area mismatch in translation pair: ${translationKey}`,
   );
+  assert(
+    projectPairInterests.get(translationKey)?.size === 1,
+    `Interest areas mismatch in translation pair: ${translationKey}`,
+  );
 }
 
-assert(projectPairs.size === 20, `Expected 20 unique projects, found ${projectPairs.size}`);
+assert(projectPairs.size === 22, `Expected 22 unique projects, found ${projectPairs.size}`);
 assert(featuredByLocale.es === 7, `Expected 7 featured ES projects, found ${featuredByLocale.es}`);
 assert(featuredByLocale.en === 7, `Expected 7 featured EN projects, found ${featuredByLocale.en}`);
 assert(personalByLocale.es === 8, `Expected 8 personal ES projects, found ${personalByLocale.es}`);
@@ -113,8 +131,8 @@ assert(
   'Expected 2 academic projects per locale in the Business area',
 );
 assert(
-  academicAreasByLocale.es.systems === 10 && academicAreasByLocale.en.systems === 10,
-  'Expected 10 academic projects per locale in the Systems area',
+  academicAreasByLocale.es.systems === 12 && academicAreasByLocale.en.systems === 12,
+  'Expected 12 academic projects per locale in the Systems area',
 );
 const inkaChipsEntries = projects.filter(
   (entry) => field(entry.frontmatter, 'translationKey', entry.file) === 'inka-chips-architecture',

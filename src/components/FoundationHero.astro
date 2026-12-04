@@ -11,29 +11,37 @@ const { locale } = Astro.props;
 const content = {
   es: {
     eyebrow: 'Ingeniería Empresarial y de Sistemas / Lima · Perú',
-    titleLead: 'Datos, procesos',
-    titleEnd: 'y tecnología para mejores decisiones.',
+    titleLead: 'Datos, sistemas',
+    titleEnd: 'y redes para mejores decisiones.',
     description:
-      'Estudiante de Ingeniería Empresarial y de Sistemas orientado a Análisis de Datos, BI, Inteligencia Comercial, procesos y consultoría.',
+      'Estudiante de séptimo ciclo de Ingeniería Empresarial y de Sistemas con foco en Data & BI, Bases de Datos y Redes y Comunicaciones, integrando criterio de negocio, análisis e infraestructura tecnológica.',
     primary: 'Explorar proyectos',
     secondary: 'Descargar CV',
     tertiary: 'Conversemos',
     status: 'Portafolio activo',
-    panelTitle: 'Áreas de enfoque',
-    areas: ['Data & BI', 'Procesos', 'Sistemas'],
+    panelTitle: 'Áreas de interés',
+    areas: [
+      { id: 'data-bi', label: 'Data & BI' },
+      { id: 'databases', label: 'Bases de Datos' },
+      { id: 'networking', label: 'Redes y Comunicaciones' },
+    ],
   },
   en: {
     eyebrow: 'Business and Systems Engineering / Lima · Peru',
-    titleLead: 'Data, processes',
-    titleEnd: 'and technology for better decisions.',
+    titleLead: 'Data, systems',
+    titleEnd: 'and networks for better decisions.',
     description:
-      'Business and Systems Engineering student focused on Data Analytics, BI, Commercial Intelligence, processes, and consulting.',
+      'Seventh-semester Business and Systems Engineering student focused on Data & BI, Databases, and Networking & Communications, combining business judgment, analytics, and technology infrastructure.',
     primary: 'Explore projects',
     secondary: 'Download resume',
     tertiary: 'Let’s talk',
     status: 'Portfolio online',
-    panelTitle: 'Focus areas',
-    areas: ['Data & BI', 'Processes', 'Systems'],
+    panelTitle: 'Areas of interest',
+    areas: [
+      { id: 'data-bi', label: 'Data & BI' },
+      { id: 'databases', label: 'Databases' },
+      { id: 'networking', label: 'Networking & Comms' },
+    ],
   },
 }[locale];
 ---
@@ -78,8 +86,10 @@ const content = {
           {
             content.areas.map((area, index) => (
               <li>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                {area}
+                <a href={`#area-${area.id}`}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {area.label}
+                </a>
               </li>
             ))
           }
@@ -372,11 +382,18 @@ const content = {
     list-style: none;
   }
 
-  .system-card__footer li {
+  .system-card__footer li a {
     display: flex;
     align-items: center;
     gap: 0.7rem;
+    color: var(--color-text);
     font-size: 0.88rem;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .system-card__footer li a:hover {
+    color: var(--color-accent-strong);
   }
 
   .system-card__footer li span {

@@ -28,6 +28,7 @@ const Heading = headingLevel;
   class:list={['project-card', { 'project-card--emphasis': emphasis }]}
   data-project-card
   data-category={project.data.category}
+  data-interest-areas={project.data.interestAreas.join(',')}
   data-project-kind={project.data.projectType}
   data-career-area={project.data.projectType === 'academic' ? project.data.careerArea : undefined}
 >

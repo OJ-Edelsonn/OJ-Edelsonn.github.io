@@ -6,6 +6,7 @@ slug: dispatch-management-web-system
 locale: en
 summary: An academic MVC application managing loads, dispatches, drivers, tractors, and trailers within a transportation operation.
 category: operations-logistics
+interestAreas: [databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified

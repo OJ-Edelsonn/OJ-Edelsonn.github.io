@@ -6,6 +6,7 @@ slug: ods9-lima-sql-server-power-bi
 locale: es
 summary: Proyecto académico de base de datos y visualización para organizar información sobre infraestructura, innovación y proyectos públicos de Lima.
 category: data-bi
+interestAreas: [data-bi, databases]
 careerArea: systems
 projectType: academic
 collaboration: not-specified
